@@ -1,0 +1,649 @@
+/* ====================================================
+   Pure CSS Ice Cream Topping Selector
+   자바스크립트 0% - Radio + CSS 형제 선택자(~) 기반 인터랙션
+==================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffeef2 0%, #fff6e5 50%, #f0f4ff 100%);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #333;
+  padding: 24px;
+}
+
+/* 라디오 버튼 숨김 처리 */
+.radio-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+/* 전체 컨테이너 카드 */
+.card {
+  width: 100%;
+  max-width: 580px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(220, 150, 160, 0.2), 0 4px 12px rgba(0, 0, 0, 0.04);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* 헤더 영역 */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #2b2d42;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.description {
+  font-size: 14px;
+  color: #8d99ae;
+}
+
+/* ====================================================
+   아이스크림 그래픽 무대 (CSS Illustration)
+==================================================== */
+.stage {
+  width: 100%;
+  height: 320px;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #fbf9ff 70%, #f2f3fa 100%);
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.03);
+  border: 1px solid #edf0f7;
+  margin-bottom: 28px;
+}
+
+.icecream-wrapper {
+  position: relative;
+  width: 160px;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+}
+
+/* 바닥 그림자 */
+.ground-shadow {
+  position: absolute;
+  bottom: 6px;
+  width: 120px;
+  height: 14px;
+  background: rgba(140, 120, 130, 0.2);
+  border-radius: 50%;
+  filter: blur(4px);
+  z-index: 1;
+}
+
+/* 와플 콘 */
+.waffle-cone {
+  position: absolute;
+  bottom: 20px;
+  width: 90px;
+  height: 125px;
+  background: linear-gradient(135deg, #f7b767 0%, #e09440 60%, #bd7326 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 5;
+  box-shadow: inset 0 -10px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* 콘 격자 패턴 */
+.cone-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 2px, transparent 2px, transparent 12px),
+    repeating-linear-gradient(-45deg, rgba(130, 60, 10, 0.18) 0px, rgba(130, 60, 10, 0.18) 2px, transparent 2px, transparent 12px);
+}
+
+.cone-rim {
+  position: absolute;
+  bottom: 140px;
+  width: 96px;
+  height: 12px;
+  background: #d48733;
+  border-radius: 6px;
+  z-index: 6;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* 아이스크림 스쿱 (바닐라-딸기 듀얼 톤) */
+.icecream-scoop {
+  position: absolute;
+  bottom: 125px;
+  width: 130px;
+  height: 120px;
+  background: radial-gradient(circle at 35% 30%, #fff7eb 0%, #ffe0ba 50%, #f7a884 90%);
+  border-radius: 50% 50% 45% 45%;
+  z-index: 7;
+  box-shadow:
+    inset -8px -8px 18px rgba(220, 100, 70, 0.25),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.8),
+    0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 스쿱 하이라이트 */
+.scoop-shine {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  width: 28px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  filter: blur(1px);
+}
+
+/* 아이스크림 밑단 물결 주름(Ruffles) */
+.scoop-ruffles {
+  position: absolute;
+  bottom: -4px;
+  left: 2px;
+  width: 126px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.scoop-ruffles span {
+  width: 32px;
+  height: 22px;
+  background: linear-gradient(to bottom, #ffe0ba, #f7aa88);
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(180, 80, 40, 0.2);
+}
+
+/* ====================================================
+   토핑 컨테이너 및 개별 토핑 디자인
+==================================================== */
+.toppings-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 기본 상태: 모든 토핑은 숨김 처리 & 살짝 위에 위치 */
+.topping {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px) scale(0.7);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.3s;
+}
+
+/* ----------------------------------------------------
+   1. 체리 토핑 🍒 (이모티콘 스타일)
+---------------------------------------------------- */
+.topping-cherry {
+  top: -15px;
+  left: 50%;
+  margin-left: -20px;
+}
+
+.cherry-body {
+  width: 40px;
+  height: 38px;
+  background: radial-gradient(circle at 35% 30%, #ff5e78 0%, #e8143a 55%, #7a0016 100%);
+  border-radius: 50% 50% 48% 48%;
+  position: relative;
+  box-shadow: 0 8px 16px rgba(140, 0, 24, 0.45);
+}
+
+.cherry-highlight {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 12px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  filter: blur(0.5px);
+}
+
+/* 선명하고 굵은 곡선 줄기 (꼭지) */
+.cherry-stem {
+  position: absolute;
+  top: -30px;
+  left: 17px;
+  width: 24px;
+  height: 34px;
+  border-right: 4px solid #42701b;
+  border-top: 4px solid #42701b;
+  border-top-right-radius: 26px;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+/* 싱그러운 초록 잎사귀 */
+.cherry-leaf {
+  position: absolute;
+  top: -33px;
+  left: 31px;
+  width: 20px;
+  height: 13px;
+  background: linear-gradient(135deg, #78be20, #42701b);
+  border-radius: 0 16px 0 16px;
+  transform: rotate(18deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ----------------------------------------------------
+   2. 레인보우 스프링클 ✨
+---------------------------------------------------- */
+.topping-sprinkles {
+  top: 16px;
+  left: 25px;
+  width: 110px;
+  height: 70px;
+}
+
+.sprinkle {
+  position: absolute;
+  width: 10px;
+  height: 4px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.s1 { top: 12px; left: 20px; background: #ff4757; transform: rotate(25deg); }
+.s2 { top: 22px; left: 45px; background: #2ed573; transform: rotate(-40deg); }
+.s3 { top: 10px; left: 68px; background: #ffa502; transform: rotate(15deg); }
+.s4 { top: 32px; left: 15px; background: #1e90ff; transform: rotate(-60deg); }
+.s5 { top: 38px; left: 52px; background: #ff6b81; transform: rotate(30deg); }
+.s6 { top: 26px; left: 82px; background: #9b59b6; transform: rotate(-20deg); }
+.s7 { top: 48px; left: 34px; background: #eccc68; transform: rotate(50deg); }
+.s8 { top: 46px; left: 72px; background: #2ed573; transform: rotate(-10deg); }
+.s9 { top: 16px; left: 90px; background: #ff4757; transform: rotate(45deg); }
+.s10 { top: 56px; left: 58px; background: #70a1ff; transform: rotate(-35deg); }
+
+/* ----------------------------------------------------
+   3. 초콜릿 시럽 🍫
+---------------------------------------------------- */
+.topping-syrup {
+  top: 8px;
+  left: 20px;
+  width: 120px;
+  height: 85px;
+}
+
+.syrup-cap {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  width: 100px;
+  height: 30px;
+  background: linear-gradient(180deg, #422114 0%, #562c1a 100%);
+  border-radius: 50% 50% 30% 30%;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25);
+}
+
+.syrup-drip {
+  position: absolute;
+  width: 14px;
+  background: #562c1a;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.d1 { top: 22px; left: 16px; height: 35px; width: 13px; }
+.d2 { top: 25px; left: 40px; height: 48px; width: 15px; border-radius: 0 0 12px 12px; }
+.d3 { top: 24px; left: 66px; height: 38px; width: 14px; }
+.d4 { top: 22px; left: 90px; height: 30px; width: 13px; }
+
+/* ----------------------------------------------------
+   4. 생딸기 🍓
+---------------------------------------------------- */
+.topping-strawberry {
+  top: -8px;
+  left: 50%;
+  margin-left: -20px;
+}
+
+.strawberry-leaves {
+  position: absolute;
+  top: -8px;
+  left: 5px;
+  width: 30px;
+  height: 12px;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.strawberry-leaves .leaf {
+  width: 10px;
+  height: 8px;
+  background: #38b000;
+  border-radius: 50% 50% 10% 10%;
+}
+.l1 { transform: rotate(-35deg); margin-right: -2px; }
+.l2 { transform: translateY(-2px); }
+.l3 { transform: rotate(35deg); margin-left: -2px; }
+
+.strawberry-body {
+  width: 40px;
+  height: 44px;
+  background: radial-gradient(circle at 40% 30%, #ff4d6d 0%, #c9184a 70%, #800f2f 100%);
+  border-radius: 50% 50% 55% 55% / 40% 40% 65% 65%;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(160, 20, 50, 0.35);
+}
+
+.seed {
+  position: absolute;
+  width: 2px;
+  height: 3px;
+  background: #ffea79;
+  border-radius: 50%;
+}
+.sd1 { top: 12px; left: 12px; }
+.sd2 { top: 16px; left: 24px; }
+.sd3 { top: 25px; left: 16px; }
+.sd4 { top: 26px; left: 28px; }
+.sd5 { top: 34px; left: 20px; }
+
+/* ----------------------------------------------------
+   5. 바삭한 초코 쿠키 🍪 (초코칩 쿠키 이모티콘 스타일)
+---------------------------------------------------- */
+.topping-cookie {
+  top: -12px;
+  left: 50%;
+  margin-left: -6px;
+}
+
+.cookie-base {
+  width: 58px;
+  height: 56px;
+  background: radial-gradient(circle at 35% 35%, #fadc96 0%, #e29e46 55%, #b5671a 100%);
+  border-radius: 48% 52% 50% 50% / 51% 49% 53% 47%;
+  position: relative;
+  box-shadow: 
+    inset -2px -4px 7px rgba(110, 50, 10, 0.4),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.45),
+    0 10px 20px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(170, 90, 20, 0.3);
+}
+
+/* 콕콕 박힌 다크 초콜릿 칩 청크 */
+.choco-chip {
+  position: absolute;
+  background: #361708;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.cc1 { top: 12px; left: 16px; width: 11px; height: 10px; transform: rotate(15deg); }
+.cc2 { top: 11px; left: 35px; width: 10px; height: 11px; transform: rotate(-25deg); }
+.cc3 { top: 25px; left: 24px; width: 12px; height: 12px; transform: rotate(40deg); }
+.cc4 { top: 37px; left: 14px; width: 10px; height: 9px; transform: rotate(-10deg); }
+.cc5 { top: 34px; left: 37px; width: 11px; height: 10px; transform: rotate(30deg); }
+.cc6 { top: 22px; left: 5px; width: 8px; height: 9px; transform: rotate(45deg); }
+
+
+/* ====================================================
+   핵심 인터랙션: 라디오 :checked 형제 결합자 제어
+==================================================== */
+
+/* 애니메이션 키프레임 */
+@keyframes dropAndBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.08);
+  }
+  80% {
+    transform: translateY(-3px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropCookie {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-40deg) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) rotate(22deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotate(18deg) scale(1);
+  }
+}
+
+@keyframes meltDrip {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scaleY(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px) scaleY(1.05);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* 1) 체리 선택 시 */
+#top-cherry:checked ~ .stage .topping-cherry {
+  opacity: 1;
+  visibility: visible;
+  animation: dropAndBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* 2) 스프링클 선택 시 */
+#top-sprinkles:checked ~ .stage .topping-sprinkles {
+  opacity: 1;
+  visibility: visible;
+  animation: dropAndBounce 0.45s ease-out forwards;
+}
+
+/* 3) 시럽 선택 시 */
+#top-syrup:checked ~ .stage .topping-syrup {
+  opacity: 1;
+  visibility: visible;
+  animation: meltDrip 0.5s ease-out forwards;
+}
+
+/* 4) 딸기 선택 시 */
+#top-strawberry:checked ~ .stage .topping-strawberry {
+  opacity: 1;
+  visibility: visible;
+  animation: dropAndBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* 5) 쿠키 선택 시 */
+#top-cookie:checked ~ .stage .topping-cookie {
+  opacity: 1;
+  visibility: visible;
+  animation: dropCookie 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+
+/* ====================================================
+   토핑 선택 버튼 그리드 & 라벨 스타일
+==================================================== */
+.topping-selector {
+  width: 100%;
+}
+
+.selector-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #495057;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.topping-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.topping-label .icon {
+  font-size: 24px;
+  transition: transform 0.2s ease;
+}
+
+.topping-label .text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.topping-label:hover {
+  background: #ffffff;
+  border-color: #ced4da;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.topping-label:hover .icon {
+  transform: scale(1.15);
+}
+
+/* ====================================================
+   선택된 라디오 버튼에 따른 라벨 Active 하이라이트 스타일
+==================================================== */
+#top-none:checked ~ .topping-selector .btn-none,
+#top-cherry:checked ~ .topping-selector .btn-cherry,
+#top-sprinkles:checked ~ .topping-selector .btn-sprinkles,
+#top-syrup:checked ~ .topping-selector .btn-syrup,
+#top-strawberry:checked ~ .topping-selector .btn-strawberry,
+#top-cookie:checked ~ .topping-selector .btn-cookie {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 개별 테마 컬러 활성화 효과 */
+#top-none:checked ~ .topping-selector .btn-none {
+  border-color: #868e96;
+}
+#top-none:checked ~ .topping-selector .btn-none .text {
+  color: #495057;
+}
+
+#top-cherry:checked ~ .topping-selector .btn-cherry {
+  border-color: #ff4757;
+  background: #fff5f6;
+}
+#top-cherry:checked ~ .topping-selector .btn-cherry .text {
+  color: #d63031;
+}
+
+#top-sprinkles:checked ~ .topping-selector .btn-sprinkles {
+  border-color: #ff9f43;
+  background: #fffaf0;
+}
+#top-sprinkles:checked ~ .topping-selector .btn-sprinkles .text {
+  color: #e67e22;
+}
+
+#top-syrup:checked ~ .topping-selector .btn-syrup {
+  border-color: #795548;
+  background: #fbf6f4;
+}
+#top-syrup:checked ~ .topping-selector .btn-syrup .text {
+  color: #5d4037;
+}
+
+#top-strawberry:checked ~ .topping-selector .btn-strawberry {
+  border-color: #ff3838;
+  background: #fff0f2;
+}
+#top-strawberry:checked ~ .topping-selector .btn-strawberry .text {
+  color: #c0392b;
+}
+
+#top-cookie:checked ~ .topping-selector .btn-cookie {
+  border-color: #4e342e;
+  background: #f7f4f3;
+}
+#top-cookie:checked ~ .topping-selector .btn-cookie .text {
+  color: #3e2723;
+}
+
+/* 모바일 및 작은 화면 반응형 대응 */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 18px;
+  }
+  .title {
+    font-size: 21px;
+  }
+  .button-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .topping-label .text {
+    font-size: 12px;
+  }
+}
