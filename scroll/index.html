@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>순수 CSS 아이스크림 토핑 선택기</title>
+  <title>토핑 선택</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div class="card">
     <header class="header">
       <h1 class="title">🍦 나만의 아이스크림 만들기</h1>
-      <p class="description">원하는 토핑을 선택하면 아이스크림 위에 얹어집니다</p>
+      <p class="description">choose your topping !</p>
     </header>
 
-    <!-- 1. 상태를 제어하는 라디오 버튼 그룹 (최상단 배치) -->
+    <!-- 1. 상태를 제어하는 라디오 버튼 그룹 -->
     <input type="radio" name="topping" id="top-none" class="radio-input" checked>
     <input type="radio" name="topping" id="top-cherry" class="radio-input">
     <input type="radio" name="topping" id="top-sprinkles" class="radio-input">
@@ -21,10 +23,10 @@
     <input type="radio" name="topping" id="top-strawberry" class="radio-input">
     <input type="radio" name="topping" id="top-cookie" class="radio-input">
 
-    <!-- 2. 아이스크림 및 토핑 렌더링 무대 -->
+    <!-- 2. 아이스크림 및 토핑 -->
     <div class="stage">
       <div class="icecream-wrapper">
-        
+
         <!-- 토핑 영역 -->
         <div class="toppings-container">
           <!-- 체리 토핑 🍒 -->
@@ -142,4 +144,5 @@
     </div>
   </div>
 </body>
+
 </html>
