@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose your own ice cream! - Step 2. 토핑 선택</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="card">
+    <header class="header">
+      <h1 class="title">Choose your own ice cream!</h1>
+    </header>
+
+    <!-- Pure CSS Target Elements for Flavor State -->
+    <span id="vanilla" class="flavor-target"></span>
+    <span id="strawberry" class="flavor-target"></span>
+    <span id="choco" class="flavor-target"></span>
+    <span id="mint" class="flavor-target"></span>
+    <span id="matcha" class="flavor-target"></span>
+
+    <!-- Radio Inputs for Pure CSS Topping Selection -->
+    <input type="radio" name="topping" id="top-none" class="radio-input" checked>
+    <input type="radio" name="topping" id="top-cherry" class="radio-input">
+    <input type="radio" name="topping" id="top-sprinkles" class="radio-input">
+    <input type="radio" name="topping" id="top-syrup" class="radio-input">
+    <input type="radio" name="topping" id="top-strawberry" class="radio-input">
+    <input type="radio" name="topping" id="top-cookie" class="radio-input">
+
+    <!-- Step Progress Indicator -->
+    <div class="step-indicator">
+      <div class="step step-1">
+        <span class="step-num">1</span>
+        <span class="step-name">맛 선택</span>
+      </div>
+      <span class="step-divider">›</span>
+      <div class="step step-2">
+        <span class="step-num">2</span>
+        <span class="step-name">토핑 선택</span>
+      </div>
+    </div>
+
+    <!-- 1. Ice Cream Visual Stage -->
+    <div class="stage">
+      <div class="icecream-wrapper">
+        <!-- Toppings Layer -->
+        <div class="toppings-container">
+          <!-- Cherry Topping 🍒 -->
+          <div class="topping topping-cherry">
+            <div class="cherry-stem"></div>
+            <div class="cherry-leaf"></div>
+            <div class="cherry-body">
+              <span class="cherry-highlight"></span>
+            </div>
+          </div>
+
+          <!-- Rainbow Sprinkles ✨ -->
+          <div class="topping topping-sprinkles">
+            <span class="sprinkle s1"></span>
+            <span class="sprinkle s2"></span>
+            <span class="sprinkle s3"></span>
+            <span class="sprinkle s4"></span>
+            <span class="sprinkle s5"></span>
+            <span class="sprinkle s6"></span>
+            <span class="sprinkle s7"></span>
+            <span class="sprinkle s8"></span>
+            <span class="sprinkle s9"></span>
+            <span class="sprinkle s10"></span>
+          </div>
+
+          <!-- Choco Syrup Topping 🍫 -->
+          <div class="topping topping-syrup">
+            <div class="syrup-cap"></div>
+            <div class="syrup-drip d1"></div>
+            <div class="syrup-drip d2"></div>
+            <div class="syrup-drip d3"></div>
+            <div class="syrup-drip d4"></div>
+          </div>
+
+          <!-- Strawberry Topping 🍓 -->
+          <div class="topping topping-strawberry">
+            <div class="strawberry-leaves">
+              <span class="leaf l1"></span>
+              <span class="leaf l2"></span>
+              <span class="leaf l3"></span>
+            </div>
+            <div class="strawberry-body">
+              <span class="seed sd1"></span>
+              <span class="seed sd2"></span>
+              <span class="seed sd3"></span>
+              <span class="seed sd4"></span>
+              <span class="seed sd5"></span>
+            </div>
+          </div>
+
+          <!-- Choco Cookie Topping 🍪 -->
+          <div class="topping topping-cookie">
+            <div class="cookie-base">
+              <span class="choco-chip cc1"></span>
+              <span class="choco-chip cc2"></span>
+              <span class="choco-chip cc3"></span>
+              <span class="choco-chip cc4"></span>
+              <span class="choco-chip cc5"></span>
+              <span class="choco-chip cc6"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ice Cream Scoop Body -->
+        <div class="icecream-scoop">
+          <div class="scoop-shine"></div>
+          <div class="mint-chips">
+            <span class="mchip mc1"></span>
+            <span class="mchip mc2"></span>
+            <span class="mchip mc3"></span>
+            <span class="mchip mc4"></span>
+            <span class="mchip mc5"></span>
+          </div>
+          <div class="scoop-ruffles">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Waffle Cone -->
+        <div class="waffle-cone">
+          <div class="cone-rim"></div>
+          <div class="cone-texture"></div>
+        </div>
+
+        <!-- Ground Shadow -->
+        <div class="ground-shadow"></div>
+      </div>
+    </div>
+
+    <!-- [Condition A] When Flavor Not Selected: Flavor Choice Section -->
+    <section class="flavor-choice-section">
+      <div class="page-title-row">
+        <h2 class="section-title">Flavor</h2>
+      </div>
+
+      <div class="flavor-grid">
+        <a href="#vanilla" class="flavor-card card-vanilla">
+          <div class="flavor-info">
+            <strong class="name">Vanilla</strong>
+          </div>
+          <span class="select-badge">Select</span>
+        </a>
+
+        <a href="#strawberry" class="flavor-card card-strawberry">
+          <div class="flavor-info">
+            <strong class="name">Strawberry</strong>
+          </div>
+          <span class="select-badge">Select</span>
+        </a>
+
+        <a href="#choco" class="flavor-card card-choco">
+          <div class="flavor-info">
+            <strong class="name">Chocolate</strong>
+          </div>
+          <span class="select-badge">Select</span>
+        </a>
+
+        <a href="#mint" class="flavor-card card-mint">
+          <div class="flavor-info">
+            <strong class="name">Mint Choco</strong>
+          </div>
+          <span class="select-badge">Select</span>
+        </a>
+
+        <a href="#matcha" class="flavor-card card-matcha">
+          <div class="flavor-info">
+            <strong class="name">Matcha</strong>
+          </div>
+          <span class="select-badge">Select</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- [Condition B] When Flavor Selected: Topping Selection Section -->
+    <section class="page-topping-only">
+      <div class="topping-nav-row">
+        <div class="selected-flavor-badge">
+          <span class="flavor-pill tag-vanilla">Vanilla</span>
+          <span class="flavor-pill tag-strawberry">Strawberry</span>
+          <span class="flavor-pill tag-choco">Chocolate</span>
+          <span class="flavor-pill tag-mint">Mint Choco</span>
+          <span class="flavor-pill tag-matcha">Matcha</span>
+        </div>
+
+        <!-- 맛 다시 고르기 (유지) -->
+        <a href="topping.html" class="btn-back">
+          <span>↩ 맛 다시 고르기</span>
+        </a>
+      </div>
+
+      <div class="topping-selector">
+        <p class="selector-title">Topping</p>
+        <div class="button-grid">
+          <label for="top-none" class="topping-label btn-none">
+            <span class="icon">🚫</span>
+            <span class="text">None</span>
+          </label>
+          <label for="top-cherry" class="topping-label btn-cherry">
+            <span class="icon">🍒</span>
+            <span class="text">Cherry</span>
+          </label>
+          <label for="top-sprinkles" class="topping-label btn-sprinkles">
+            <span class="icon">✨</span>
+            <span class="text">Sprinkles</span>
+          </label>
+          <label for="top-syrup" class="topping-label btn-syrup">
+            <span class="icon">🍫</span>
+            <span class="text">Choco Syrup</span>
+          </label>
+          <label for="top-strawberry" class="topping-label btn-strawberry">
+            <span class="icon">🍓</span>
+            <span class="text">Strawberry</span>
+          </label>
+          <label for="top-cookie" class="topping-label btn-cookie">
+            <span class="icon">🍪</span>
+            <span class="text">Cookie</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+
+</html>
