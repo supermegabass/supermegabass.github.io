@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나만의 아이스크림 만들기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Gaegu&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+        
+</head>
+<body>
+    <div id="wrap" class="sub-page">
+        <!--header srt-->
+        <header class="sub-page-header">
+            <h1><a href="index.html">MAKE YOUR OWN ICE CREAM</a></h1>
+            <ul class="navigation-buttons">
+                <li><a href="index.html" class="button1">&larr; 메인으로</a></li>
+            </ul>
+        </header>
+        <!--header end-->
+
+        <!--main srt-->
+        <main class="make-main">
+            <div class="dot-decoration"></div>
+
+            <!--radio srt-->
+            <input type="radio" name="base" id="base-none" checked>
+            <input type="radio" name="base" id="base-sorbet">
+            <input type="radio" name="base" id="base-hard">
+            <input type="radio" name="base" id="base-gelato">
+            <input type="radio" name="flavor" id="flavor-none" checked>
+            <input type="radio" name="flavor" id="flavor-strawberry">
+            <input type="radio" name="flavor" id="flavor-lemon">
+            <input type="radio" name="flavor" id="flavor-pistachio">
+            <input type="radio" name="flavor" id="flavor-chocolate">
+            <input type="radio" name="flavor" id="flavor-mango">
+            <input type="radio" name="flavor" id="flavor-grape">
+            <!--radio end-->
+
+            <!--step1 srt-->
+            <div class="step step1">
+                <div class="step-top">
+                    <ul class="progress">
+                        <li class="current">1 제형</li>
+                        <li>2 맛</li>
+                        <li>3 완성</li>
+                    </ul>
+                </div>
+                <h2 class="step-title">제형을 골라 주세요</h2>
+                <div class="type-set">
+                    <label for="base-sorbet" class="type-card card1">
+                        <img src="img/type_sorbet.png" alt="소르베">
+                        <h3>소르베</h3>
+                        <p>우유 없이 과일로 만든 상큼한 얼음 디저트</p>
+                    </label>
+                    <label for="base-hard" class="type-card card2">
+                        <img src="img/type_hard.png" alt="하드">
+                        <h3>하드</h3>
+                        <p>막대에 꽂아 단단하게 얼린 간식</p>
+                    </label>
+                    <label for="base-gelato" class="type-card card3">
+                        <img src="img/type_gelato.png" alt="젤라또">
+                        <h3>젤라또</h3>
+                        <p>공기를 적게 넣어 쫀득하고 진한 맛</p>
+                    </label>
+                </div>
+            </div>
+            <!--step1 end-->
+
+            <!--step2 srt-->
+            <div class="step step2">
+                <div class="step-top">
+                    <label for="base-none" class="previous-button">&larr; 이전</label>
+                    <ul class="progress">
+                        <li>1 제형</li>
+                        <li class="current">2 맛</li>
+                        <li>3 완성</li>
+                    </ul>
+                </div>
+                <h2 class="step-title">맛을 골라 주세요</h2>
+                <div class="flavor-set sorbet-flavor-set">
+                    <label for="flavor-strawberry" class="flavor-card">
+                        <img src="img/sorflavor_strawberry.jpg" alt="딸기">
+                        <h3>딸기</h3>
+                    </label>
+                    <label for="flavor-lemon" class="flavor-card">
+                        <img src="img/sorflavor_lemon.jpg" alt="레몬">
+                        <h3>레몬</h3>
+                    </label>
+                    <label for="flavor-mango" class="flavor-card">
+                        <img src="img/sorflavor_mango.jpg" alt="망고">
+                        <h3>망고</h3>
+                    </label>
+                    <label for="flavor-grape" class="flavor-card">
+                        <img src="img/sorflavor_grape.jpg" alt="포도">
+                        <h3>포도</h3>
+                    </label>
+                </div>
+                <div class="flavor-set hard-flavor-set">
+                    <label for="flavor-strawberry" class="flavor-card">
+                        <img src="img/hardflavor_strawberry.jpg" alt="딸기">
+                        <h3>딸기</h3>
+                    </label>
+                    <label for="flavor-lemon" class="flavor-card">
+                        <img src="img/hardflavor_lemon.jpg" alt="레몬">
+                        <h3>레몬</h3>
+                    </label>
+                    <label for="flavor-pistachio" class="flavor-card">
+                        <img src="img/hardflavor_pistachio.jpg" alt="피스타치오">
+                        <h3>피스타치오</h3>
+                    </label>
+                    <label for="flavor-chocolate" class="flavor-card">
+                        <img src="img/hardflavor_chocolate.jpg" alt="초콜릿">
+                        <h3>초콜릿</h3>
+                    </label>
+                </div>
+                <div class="flavor-set gelato-flavor-set">
+                    <label for="flavor-strawberry" class="flavor-card">
+                        <img src="img/gelflavor_strawberry.jpg" alt="딸기">
+                        <h3>딸기</h3>
+                    </label>
+                    <label for="flavor-lemon" class="flavor-card">
+                        <img src="img/gelflavor_lemon.jpg" alt="레몬">
+                        <h3>레몬</h3>
+                    </label>
+                    <label for="flavor-pistachio" class="flavor-card">
+                        <img src="img/gelflavor_pistachio.jpg" alt="피스타치오">
+                        <h3>피스타치오</h3>
+                    </label>
+                    <label for="flavor-chocolate" class="flavor-card">
+                        <img src="img/gelflavor_chocolate.jpg" alt="초콜릿">
+                        <h3>초콜릿</h3>
+                    </label>
+                </div>
+            </div>
+            <!--step2 end-->
+
+            <!--step3 srt-->
+            <div class="step step3">
+                <div class="step-top">
+                    <label for="flavor-none" class="previous-button">&larr; 이전</label>
+                    <ul class="progress">
+                        <li>1 제형</li>
+                        <li>2 맛</li>
+                        <li class="current">3 완성</li>
+                    </ul>
+                </div>
+                <div class="result-box">
+                    <div class="result sorbet-strawberry">
+                        <img src="img/result_sorbet_strawberry.jpg" alt="소르베 딸기">
+                        <div class="result-info">
+                            <span class="badge">소르베 + 딸기</span>
+                            <h2>딸기 소르베</h2>
+                            <p>새콤달콤한 딸기를 사각하게 얼려 입안이 톡 터지듯 상큼해요.</p>
+                            <p class="topping">어울리는 토핑: 생딸기 조각, 민트 잎</p>
+                        </div>
+                    </div>
+                    <div class="result sorbet-lemon">
+                        <img src="img/result_sorbet_lemon.jpg" alt="소르베 레몬">
+                        <div class="result-info">
+                            <span class="badge">소르베 + 레몬</span>
+                            <h2>레몬 소르베</h2>
+                            <p>레몬즙의 산뜻함이 탄산처럼 톡 쏘는 듯 개운한 소르베예요.</p>
+                            <p class="topping">어울리는 토핑: 레몬 제스트, 허브 잎</p>
+                        </div>
+                    </div>
+                    <div class="result sorbet-mango">
+                        <img src="img/result_sorbet_mango.jpg" alt="소르베 망고">
+                        <div class="result-info">
+                            <span class="badge">소르베 + 망고</span>
+                            <h2>망고 소르베</h2>
+                            <p>잘 익은 망고의 진한 단맛을 우유 없이 그대로 담았어요.</p>
+                            <p class="topping">어울리는 토핑: 망고 큐브, 코코넛 칩</p>
+                        </div>
+                    </div>
+                    <div class="result sorbet-grape">
+                        <img src="img/result_sorbet_grape.jpg" alt="소르베 포도">
+                        <div class="result-info">
+                            <span class="badge">소르베 + 포도</span>
+                            <h2>포도 소르베</h2>
+                            <p>포도의 달콤함과 새콤함이 시원하게 퍼지는 여름 맛이에요.</p>
+                            <p class="topping">어울리는 토핑: 청포도 반쪽, 민트 잎</p>
+                        </div>
+                    </div>
+                    <div class="result hard-strawberry">
+                        <img src="img/result_hard_strawberry.jpg" alt="하드 딸기">
+                        <div class="result-info">
+                            <span class="badge">하드 + 딸기</span>
+                            <h2>딸기바</h2>
+                            <p>딸기 과즙을 막대에 꽉 채워 얼린, 손에 들고 먹는 상큼함이에요.</p>
+                            <p class="topping">어울리는 토핑: 딸기 시럽 코팅</p>
+                        </div>
+                    </div>
+                    <div class="result hard-lemon">
+                        <img src="img/result_hard_lemon.jpg" alt="하드 레몬">
+                        <div class="result-info">
+                            <span class="badge">하드 + 레몬</span>
+                            <h2>레몬바</h2>
+                            <p>한 입마다 레몬 맛이 시원하게 터지는 여름 하드예요.</p>
+                            <p class="topping">어울리는 토핑: 레몬 슈가 파우더</p>
+                        </div>
+                    </div>
+                    <div class="result hard-pistachio">
+                        <img src="img/result_hard_pistachio.jpg" alt="하드 피스타치오">
+                        <div class="result-info">
+                            <span class="badge">하드 + 피스타치오</span>
+                            <h2>피스타치오바</h2>
+                            <p>고소한 피스타치오를 단단하게 얼리고 겉에 조각을 뿌렸어요.</p>
+                            <p class="topping">어울리는 토핑: 다진 피스타치오</p>
+                        </div>
+                    </div>
+                    <div class="result hard-chocolate">
+                        <img src="img/result_hard_chocolate.jpg" alt="하드 초콜릿">
+                        <div class="result-info">
+                            <span class="badge">하드 + 초콜릿</span>
+                            <h2>초콜릿바</h2>
+                            <p>진한 초콜릿 하드에 바삭한 식감을 더한 든든한 맛이에요.</p>
+                            <p class="topping">어울리는 토핑: 초콜릿 칩, 쿠키 부스러기</p>
+                        </div>
+                    </div>
+                    <div class="result gelato-strawberry">
+                        <img src="img/result_gelato_strawberry.jpg" alt="젤라또 딸기">
+                        <div class="result-info">
+                            <span class="badge">젤라또 + 딸기</span>
+                            <h2>딸기 젤라또</h2>
+                            <p>딸기를 듬뿍 넣어 쫀득하고 부드러운 분홍빛 젤라또예요.</p>
+                            <p class="topping">어울리는 토핑: 생딸기, 화이트 초콜릿 칩</p>
+                        </div>
+                    </div>
+                    <div class="result gelato-lemon">
+                        <img src="img/result_gelato_lemon.jpg" alt="젤라또 레몬">
+                        <div class="result-info">
+                            <span class="badge">젤라또 + 레몬</span>
+                            <h2>레몬 젤라또</h2>
+                            <p>레몬의 상큼함에 젤라또의 쫀득함이 어우러진 조합이에요.</p>
+                            <p class="topping">어울리는 토핑: 레몬 제스트, 민트 잎</p>
+                        </div>
+                    </div>
+                    <div class="result gelato-pistachio">
+                        <img src="img/result_gelato_pistachio.jpg" alt="젤라또 피스타치오">
+                        <div class="result-info">
+                            <span class="badge">젤라또 + 피스타치오</span>
+                            <h2>피스타치오 젤라또</h2>
+                            <p>고소한 피스타치오 맛이 진하게 남는 젤라또의 대표 맛이에요.</p>
+                            <p class="topping">어울리는 토핑: 구운 피스타치오, 꿀</p>
+                        </div>
+                    </div>
+                    <div class="result gelato-chocolate">
+                        <img src="img/result_gelato_chocolate.jpg" alt="젤라또 초콜릿">
+                        <div class="result-info">
+                            <span class="badge">젤라또 + 초콜릿</span>
+                            <h2>초콜릿 젤라또</h2>
+                            <p>공기를 적게 넣은 젤라또라 카카오의 깊은 맛이 더 진하게 느껴져요.</p>
+                            <p class="topping">어울리는 토핑: 카카오 닙스, 헤이즐넛</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--step3 end-->
+        </main>
+        <!--main end-->
+    </div>
+</body>
+</html>
