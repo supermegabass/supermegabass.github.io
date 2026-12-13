@@ -228,6 +228,23 @@
         .history-list li {
             position: relative;
             padding-bottom: 64px;
+            opacity: 0;
+            animation: fade-up .8s ease forwards;
+        }
+        .history-list li:nth-child(1) {
+            animation-delay: .2s;
+        }
+        .history-list li:nth-child(2) {
+            animation-delay: .4s;
+        }
+        .history-list li:nth-child(3) {
+            animation-delay: .6s;
+        }
+        .history-list li:nth-child(4) {
+            animation-delay: .8s;
+        }
+        .history-list li:nth-child(5) {
+            animation-delay: 1s;
         }
         .history-list li:last-child {
             padding-bottom: 0;
@@ -242,12 +259,21 @@
             background: #FFFFFF;
             border: 5px solid #F2A0B9;
             border-radius: 50%;
+            transition: all .3s ease;
+        }
+        .history-list li:hover::before {
+            background: #F2A0B9;
+            transform: scale(1.2);
         }
         .year {
             color: #6B3E2E;
+            transition: all .3s ease;
             font-style: normal;
             font-size: 72px;
             line-height: 80px;
+        }
+        .history-list li:hover .year {
+            color: #F2A0B9;
         }
         .place {
             display: inline-block;
@@ -274,27 +300,6 @@
             font-weight: 400;
             font-size: 20px;
             line-height: 32px;
-        }
-        .history-list .year,
-        .history-list li::before {
-            animation-timeline: view();
-            animation-range: entry 0% cover 50%;
-            animation-fill-mode: both;
-            animation-timing-function: linear;
-        }
-        .history-list .year {
-            animation-name: year-fill;
-        }
-        .history-list li::before {
-            animation-name: point-fill;
-        }
-        @keyframes year-fill {
-            0% { color: #E8C9B8;}
-            100% { color: #6B3E2E;}
-        }
-        @keyframes point-fill {
-            0% { background: #FFFFFF;}
-            100% { background: #F2A0B9;}
         }
         /*about-box*/
         .about-box {
@@ -870,9 +875,11 @@
             position: relative;
             width: 40%;
             flex-shrink: 0;
-            animation: type-left linear both;
-            animation-timeline: view();
-            animation-range: entry 10% cover 40%;
+            opacity: 0;
+            animation: type-left 1s .2s ease forwards;
+        }
+        .hard .type-image {
+            animation-name: type-right;
         }
         .type-image img {
             width: 100%;
@@ -880,15 +887,15 @@
             object-fit: cover;
             background: #F2A0B9;
             border-radius: 40px;
+            transition: all .4s ease;
+        }
+        .type-image:hover img {
+            transform: scale(1.03) rotate(-2deg);
         }
         .type-info {
             flex: 1;
-            animation: fade-up linear both;
-            animation-timeline: view();
-            animation-range: entry 20% cover 45%;
-        }
-        .hard .type-image {
-            animation-name: type-right;
+            opacity: 0;
+            animation: fade-up 1s .6s ease forwards;
         }
         .badge {
             display: inline-block;
@@ -1619,10 +1626,6 @@
             }
             .type-box {
                 padding: 160px 40px;
-            }
-            .type-image,
-            .type-info {
-                animation-range: entry 0% entry 100%;
             }
             .type-box::before {
                 top: 20px;
